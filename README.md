@@ -11,8 +11,11 @@ interface (Graphicx) and a daemon.
 
 ## Status
 
-The repository is being set up: the licence, the submodules and the build. See
-[spec.md](spec.md) for the requirements and the plan.
+The stack is built as a library (`make build/lib/libax25net.a`): the event loop and TCP
+(`src/core`), the transports — KISS over TCP, KISS on a serial port, VARA's host
+interface — and the sessions (`src/stack`), the host API, gateway, node prompt and peer
+links (`src/services`), the IRC server (`src/irc`) and IP over AX.25 (`src/ip`). The
+`ax25net` program, its settings, the TUI and the tests come next. See [spec.md](spec.md).
 
 ```bash
 git clone --recursive https://github.com/solariun/AX25Net.git

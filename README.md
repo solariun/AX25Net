@@ -9,17 +9,21 @@ local TCP services, and the other way; peer-to-peer links between stations; an I
 reachable locally and over the air, linked across stations; IP over AX.25; a terminal
 interface (Graphicx) and a daemon.
 
-## Status
-
-The stack is built as a library (`make build/lib/libax25net.a`): the event loop and TCP
-(`src/core`), the transports — KISS over TCP, KISS on a serial port, VARA's host
-interface — and the sessions (`src/stack`), the host API, gateway, node prompt and peer
-links (`src/services`), the IRC server (`src/irc`) and IP over AX.25 (`src/ip`). The
-`ax25net` program, its settings, the TUI and the tests come next. See [spec.md](spec.md).
+## Build
 
 ```bash
 git clone --recursive https://github.com/solariun/AX25Net.git
 ```
+
+```bash
+cd AX25Net && make && make test
+```
+
+`bin/ax25net run` (the daemon), `ax25net tui`, `ax25net config` (the settings: every
+key), `ax25net keys` (what each key means), `ax25net hub` (a pretend radio channel on
+KISS TCP). Settings: `~/.config/ax25net/ax25net.ini` (`--config`, `--set
+section.key=value`, `--save`); `etc/ax25net.example.ini` has every key. The full manual
+comes with the next change; see [spec.md](spec.md).
 
 ## Licence
 

@@ -7,6 +7,7 @@ with every change.
 
 | Date | Change |
 |---|---|
+| 2026-12-02 | **Documentation** (R11): README (build, quick start, the program, the TUI, transports, services, peer links, IRC, IP, the configuration reference for every key — made by `ax25net keys-md` from the schema — and the tests), docs/PROTOCOLS.md (host API, node prompt, peer link, IRC server link, IRC over the air, VARA as used, IP over AX.25, KISS hub), docs/ARCHITECTURE.md; `etc/ax25net.example.ini`. |
 | 2026-12-02 | **The program** (R5, R8; E7-E10): `src/app` — Config (one schema: sections, keys, kinds, defaults, ranges, help; strict INI reading, complete writing), Station (everything a Config describes, on one loop), `ax25net run` (daemon, SIGINT / SIGTERM), `tui` (Graphicx: Station, Sessions, IRC, Settings, Log; `make check-no-render`), `config`, `keys`, `keys-md`, `hub`; options `--config --set --callsign --save --for --listen`. Tests `test_settings` 27, `test_tui` 21, `test_process` 10 (three real processes), and the optional `make test-speedx` 7 (two SpeedX KISS TNCs). |
 | 2026-12-02 | **The stack** (R1-R4, R6, R7, R9; E1-E6): `src/core` (loop, TCP, log), `src/stack` (Stream, Transport, KissTransport: kiss-tcp / kiss-serial / kiss-mem over AX25Toolkit, VaraTransport, Stack, KissHub), `src/services` (host API, gateway services and forwards, node prompt, peer links with channels, Pipe), `src/irc` (IRC server: local, over the air in chat or IRC mode, server links), `src/ip` (IP over AX.25 on TUN / utun). AX25Toolkit changed for it in its own repository (L1-L11 below, commits d1b7b99 and 412e1e3). Tests `test_kiss` 14, `test_ax25` 24, `test_host` 35, `test_irc` 64, `test_vara` 15, `test_serial` 8, `test_ip` 12. |
 | 2026-12-02 | **Repository** (Gustavo: "add the AX25 API, use the AX25ToolKit and feel free to change it"; "TCP/IP server and client and also a peer to peer"; "a local tcp/ip service so other applications can connect"; "an IRC server so other peers can connect into it and talk to each other"; "The IRC server inside the new transport must be fully configurable via INI and via TUI"; "also have a serial ax25 connection, so we can also connect a KISS enable device"; "multi peer so we can have multiple connections over ax25"): MIT, strict C++11, submodules AX25Toolkit and Graphicx, Makefile. |
@@ -42,6 +43,7 @@ with every change.
 | `src/app/` | Config, Station, Tui, main (`ax25net`) |
 | `external/AX25Toolkit`, `external/Graphicx` | submodules: AX.25 and KISS; the TUI's widgets |
 | `tests/` | test_kiss, test_ax25, test_host, test_irc, test_settings, test_vara, test_serial, test_ip, test_tui, test_process; `tests/speedx/test_speedx` (optional) |
+| `docs/` | PROTOCOLS.md, ARCHITECTURE.md |
 | `etc/ax25net.example.ini` | every key, with a service, a forward, a peer, VARA and serial transports |
 
 `make` (library `build/lib/libax25net.a`, `bin/ax25net`), `make test`, `make test-speedx`
@@ -77,7 +79,7 @@ with every change.
 | R8 | TUI (transports, sessions, IRC, every setting, log) and a headless daemon | done (E7, E9) |
 | R9 | IP over AX.25 (TUN / utun), optional, privileged | done without the kernel device (E11); the real TUN / utun not run here (P2) |
 | R10 | Linux and macOS | macOS built and tested; Linux written for (tun, `-lutil`, `MSG_NOSIGNAL`) but not built here (P1) |
-| R11 | spec.md (SDD) and a full README with docs/, updated with every change | spec.md kept; README and docs/ next |
+| R11 | spec.md (SDD) and a full README with docs/, updated with every change | done |
 
 ## 3. Evidence
 
@@ -97,6 +99,7 @@ five times in a row without a failure: 230 checks in 10 tests.
 | E9 | `test_process` 10/10 | `ax25net hub` and two `ax25net run` daemons as processes with INI files: a session across them to a gateway service, linked IRC, a clean exit on SIGTERM and the remote user's QUIT |
 | E10 | `make test-speedx` 7/7 | two stations, each on a SpeedX KISS TNC over TCP, SpeedX's link engines on a simulated channel: a gateway session with 1 kB both ways and chat-mode IRC, through SpeedX bursts |
 | E11 | `test_ip` 12/12 | routes (longest prefix), IPv4 packets through UI frames PID 0xCC between two stations both ways, a third station not taking them, drops counted (no route, too big) |
+| E12 | the README's two-station demo, run by hand | `ax25net hub` and two `ax25net run`, `nc` to the host API: CONNECT to the node, `c irc`, chat mode — the transcript in the README is that run's output |
 
 ## 4. Open problems
 

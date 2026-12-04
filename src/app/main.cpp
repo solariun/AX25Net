@@ -57,7 +57,9 @@ void usage() {
         "  --callsign CALL        the same as --set station.callsign=CALL\n"
         "  --save                 write the settings (with the changes) to the file\n"
         "  --for SECONDS          run: stop after this long\n"
-        "  --listen HOST:PORT     hub: where to listen (default 127.0.0.1:8001)\n");
+        "  --listen HOST:PORT     hub: where to listen (default 127.0.0.1:8001)\n"
+        "  -t, --truecolor        tui: 24-bit colors (default)\n"
+        "  --256                  tui: the xterm 256-color palette (older terminals, slow links)\n");
 }
 
 // The configuration reference as Markdown tables (README.md is made with it).
@@ -104,7 +106,7 @@ void keys() {
 int main(int argc, char** argv) {
     std::string cmd = "run", configArg, listen = "127.0.0.1:8001";
     std::vector<std::string> sets;
-    bool save = false;
+    bool save = false, trueColor = true;
     long forSeconds = 0;
     for (int i = 1; i < argc; ++i) {
         const std::string a = argv[i];
@@ -115,6 +117,8 @@ int main(int argc, char** argv) {
         else if (a == "--save") save = true;
         else if (a == "--for" && more) toInt(argv[++i], forSeconds);
         else if (a == "--listen" && more) listen = argv[++i];
+        else if (a == "-t" || a == "--truecolor") trueColor = true;
+        else if (a == "--256") trueColor = false;
         else if (a == "-h" || a == "--help" || a == "help") cmd = "help";
         else if (a == "--version" || a == "version") cmd = "version";
         else if (a[0] != '-' && i == 1) cmd = a;
@@ -182,7 +186,7 @@ int main(int argc, char** argv) {
         std::printf("# %s\n%s", path.c_str(), cfg.text().c_str());
         return 0;
     }
-    if (cmd == "tui") return app::runTui(cfg, path);
+    if (cmd == "tui") return app::runTui(cfg, path, trueColor);
     if (cmd != "run") {
         std::fprintf(stderr, "ax25net: unknown command \"%s\" (ax25net help)\n", cmd.c_str());
         return 2;

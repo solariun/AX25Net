@@ -456,9 +456,10 @@ void Tui::tick() {
 
 // ---------------------------------------------------------------- the program
 
-int runTui(Config& cfg, const std::string& path) {
+int runTui(Config& cfg, const std::string& path, bool trueColor) {
     log::setStderr(false);
     App app(gfx::theme("amber"));
+    app.setColorMode(trueColor ? gfx::ColorMode::TrueColor : gfx::ColorMode::Palette256);
     Loop loop;
     int rc = 0;
     {

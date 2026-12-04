@@ -85,7 +85,8 @@ ax25net tui --callsign N0CALL --save
 ```
 
 `--save` writes `~/.config/ax25net/ax25net.ini` with every key; edit it, or use the TUI's
-Settings page (4). The station is then:
+Settings page (4). The TUI draws in 24-bit color; `--256` uses the xterm 256-color palette
+instead (older terminals, slow links). The station is then:
 
 | Address | What answers |
 |---|---|

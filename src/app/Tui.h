@@ -39,7 +39,7 @@
 namespace axn {
 namespace app {
 
-int runTui(Config& cfg, const std::string& path);
+int runTui(Config& cfg, const std::string& path, bool trueColor = true);
 
 class Tui {
 public:

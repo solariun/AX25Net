@@ -70,7 +70,7 @@ A C++11 compiler (clang++ or g++) and make; nothing else. The submodules are
 and KISS) and [Graphicx](https://github.com/solariun/Graphicx) (`external/Graphicx`: the
 TUI's widgets); after a plain clone, `git submodule update --init`. `make` builds
 `build/lib/libax25net.a` and `bin/ax25net`; `make install` puts `ax25net` in
-`/usr/local/bin` (`PREFIX=` to change it).
+`/usr/local/bin` (`PREFIX=` to change it). Every `make` first fetches / updates the submodules (`git submodule update --init --recursive`); `make UPDATE=0` skips that.
 
 ## Quick start
 

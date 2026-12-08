@@ -7,8 +7,17 @@
 #  make install    bin/ax25net to $(PREFIX)/bin (default /usr/local)
 #  Variables: CXX, CXXFLAGS, PREFIX, AX25TK=path (default
 #  external/AX25Toolkit: AX.25 and KISS), GRAPHICX=path (default
-#  external/Graphicx: the TUI's widgets)
+#  external/Graphicx: the TUI's widgets), UPDATE=0 (do not fetch / update the
+#  git submodules first, which every make does by default)
 # ============================================================================
+# Submodules: `make` fetches / updates them (recursively) first; `make UPDATE=0` leaves them alone.
+UPDATE ?= 1
+ifeq ($(UPDATE),1)
+ifneq ($(wildcard .git),)
+SUBMODULES_UPDATED := $(shell git submodule sync --recursive >/dev/null 2>&1; git submodule update --init --recursive >/dev/null 2>&1 || echo "warning: git submodule update failed (offline?); building with the submodules as they are; UPDATE=0 skips this" >&2)
+endif
+endif
+
 AX25TK   ?= external/AX25Toolkit
 GRAPHICX ?= external/Graphicx
 CXXFLAGS ?= -O2
